@@ -1,0 +1,31 @@
+{
+  "name": "nano-bench",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js concurrent HTTP load generator and p50/p95/p99 latency histogram CLI.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./runner": "./src/runner.js",
+    "./stats": "./src/stats.js"
+  },
+  "bin": {
+    "nano-bench": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "benchmark",
+    "load-testing",
+    "http",
+    "latency",
+    "percentiles",
+    "zero-dependency",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
