@@ -1,22 +1,39 @@
 # nano-bench
 
-Zero-dependency Node.js concurrent HTTP load generator and `p50`/`p95`/`p99` latency histogram CLI built on native `node:http`, `node:https`, and `performance.now()`.
+[![CI](https://github.com/gologerke-lgtm/nano-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/gologerke-lgtm/nano-bench/actions/workflows/ci.yml)
 
-## Features
+**Zero-dependency concurrent HTTP load generator and latency percentile (p50/p95/p99) benchmarking engine for Node.js.**
 
-- **Concurrent Keep-Alive Load Runner (`runBenchmark`)**: Drives configurable concurrent workers (`-c`) across a fixed request budget (`-n`) with HTTP keep-alive pooling.
-- **Sorted Latency Percentiles (`computePercentiles`)**: Calculates `min`, `mean`, `p50`, `p90`, `p95`, `p99`, and `max` response times in milliseconds.
-- **Terminal ASCII Latency Histogram (`buildHistogram`)**: Renders bucketed latency distributions alongside throughput (`req/sec`, `KB/sec`) and HTTP status code breakdowns (`200`, `429`, `5xx`).
+Part of the zero-dependency **[nano-ops-cli](https://github.com/gologerke-lgtm/nano-ops-cli)** DevSecOps ecosystem.
 
-## Quick Start
+## Installation
 
 ~~~bash
-node ./bin/cli.js http://localhost:4100/health -n 200 -c 15
-node ./bin/cli.js http://localhost:4100/health -n 100 -c 10 --json
+git clone https://github.com/gologerke-lgtm/nano-bench.git
+cd nano-bench
+npm link
 ~~~
 
-## Test
+## Usage
+
+~~~js
+import { runBenchmark } from "nano-bench";
+
+const result = await runBenchmark({
+  url: "http://localhost:4100/health",
+  requests: 200,
+  concurrency: 20
+});
+console.log(result.latencyMs);
+~~~
+
+
+## Testing
 
 ~~~bash
 npm test
 ~~~
+
+## License
+
+MIT
